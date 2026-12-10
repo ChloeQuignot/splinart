@@ -15,7 +15,7 @@ jobs:
           environments: ${{ matrix.environment }}
       # Ajoutez un cache explicite pour ~/.pixi et ~/.cache/pixi
       - name: Cache Pixi environments
-        uses: actions/cache@v3
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.pixi
