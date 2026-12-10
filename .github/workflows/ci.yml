@@ -7,11 +7,20 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        environment: [test]    
+        environment: [test]
     steps:
       - uses: actions/checkout@v7
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          environments: ${{ matrix.environment }}  
-          global-environments: global-cache
-      - run: pixi run -e test test      
+          environments: ${{ matrix.environment }}
+      # Ajoutez un cache explicite pour ~/.pixi et ~/.cache/pixi
+      - name: Cache Pixi environments
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.pixi
+            ~/.cache/pixi
+          key: ${{ runner.os }}-pixi-${{ hashFiles('pixi.toml', 'pixi.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pixi-
+      - run: pixi run -e test test
