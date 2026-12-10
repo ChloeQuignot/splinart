@@ -4,7 +4,7 @@ on: pull_request
 
 jobs:
 
-  precommit:
+  pre-commit:
     runs-on: debian-latest
     steps:
       - uses: pre-commit/action@v3.0.1
