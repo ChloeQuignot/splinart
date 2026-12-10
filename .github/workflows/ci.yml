@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          environments: ${{ matrix.environment }}    
-          global-cache: true  
+          environments: ${{ matrix.environment }}  
+        with:
+          global-environments: global-cache
       - run: pixi run -e test test      
