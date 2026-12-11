@@ -1,0 +1,19 @@
+name: "Check semantics"
+
+# check when a PR is created, when its title or description is modified, and when new commits are pushed on the PR branch
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+
+jobs:
+  main:
+    name: Validate PR title
+    runs-on: ubuntu-slim
+    permissions:
+      pull-requests: read
+    steps:
+    - name: semantic-pull-request
+      uses: amannn/action-semantic-pull-request@v6.1.4
