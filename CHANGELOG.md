@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/ChloeQuignot/splinart/compare/v0.1.1...v1.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* Update readme with extra content ([#12](https://github.com/ChloeQuignot/splinart/issues/12))
+
+### Features
+
+* Update readme with extra content ([#12](https://github.com/ChloeQuignot/splinart/issues/12)) ([33708fc](https://github.com/ChloeQuignot/splinart/commit/33708fc07fb8f8c476c7b9fe4cf0f3a0021822cc))
+
 ## [0.1.1](https://github.com/ChloeQuignot/splinart/compare/v0.1.0...v0.1.1) (2026-12-11)
 
 
