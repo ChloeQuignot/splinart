@@ -45,8 +45,11 @@ jobs:
 
       # Only deploy on pushes to main/master or manual execution
       if: >-
-        github.event_name == 'push' ||
-        github.event_name == 'workflow_dispatch'
+        github.repository == 'ChloeQuignot/splinart' &&
+        (github.ref == 'refs/heads/master' ||
+        github.ref == 'refs/heads/main')
+      # github.event_name == 'push' ||
+      # github.event_name == 'workflow_dispatch'
 
       # Pour déployer le site sur GitHub Pages, il faut des permissions et notamment le droit d'écriture
       permissions:
