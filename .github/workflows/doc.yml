@@ -18,7 +18,6 @@ on:
   # https://docs.github.com/fr/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch
   workflow_dispatch:
 
-
 jobs:
     build:
         runs-on: ubuntu-latest
@@ -43,13 +42,13 @@ jobs:
     deploy:
       runs-on: ubuntu-latest
       needs: build
-      # Deploy only when pushing to master, never on pull requests - won't work anyway because of GitHub settings
-      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+
       # Pour déployer le site sur GitHub Pages, il faut des permissions et notamment le droit d'écriture
       permissions:
         contents: read
         pages: write
         id-token: write
+
       environment:
         name: github-pages
         url: ${{ steps.deployment.outputs.page_url }}

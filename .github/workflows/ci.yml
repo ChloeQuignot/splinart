@@ -1,6 +1,10 @@
 name: "Run CI"
 
-on: pull_request
+on:
+  pull_request:
+    # don't update if only doc folder changes
+    paths-ignore:
+      - 'doc/**'
 
 jobs:
     pre-commit:
