@@ -33,7 +33,12 @@ clangxx = "*"
 [feature.clang.activation.env]
 CXX = "clang++"
 
+[feature.lint.dependencies]
+pre-commit = ">=4.7.0,<5"
+cppcheck = ">=2.22.0,<3"
+
 [environments]
 default = { solve-group = "default" }
 test = { features = ["test"], solve-group = "default" }
 test-clang = { features = ["test","clang"] }
+lint = { features = ["lint"], solve-group = "default" }
