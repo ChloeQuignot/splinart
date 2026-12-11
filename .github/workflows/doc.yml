@@ -19,48 +19,52 @@ on:
   workflow_dispatch:
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v7
+  build:
+    runs-on: ubuntu-latest
 
-            - name: Install pixi
-              uses: prefix-dev/setup-pixi@v0.11.3
-              with:
-                  pixi-version: v0.86.0
-                  environments: doc
-                  cache: true
+    # Only deploy if in main repo (i.e. not on fork)
+    if: github.repository == 'ChloeQuignot/splinart'
 
-            - name: Build static files
-              run: pixi run -e doc doc
+    steps:
+      - uses: actions/checkout@v7
 
-            - name: Upload static files as artifact
-              uses: actions/upload-pages-artifact@v5.0.0
-              with:
-                path: doc/build/html/
+      - name: Install pixi
+        uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.86.0
+          environments: doc
+          cache: true
 
-    deploy:
-      runs-on: ubuntu-latest
-      needs: build
+      - name: Build static files
+        run: pixi run -e doc doc
 
-      # Only deploy on pushes to main/master or manual execution
-      if: >-
-        github.repository == 'ChloeQuignot/splinart' &&
-        (github.ref == 'refs/heads/master' ||
-        github.ref == 'refs/heads/main')
-      # github.event_name == 'push' ||
-      # github.event_name == 'workflow_dispatch'
+      - name: Upload static files as artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: doc/build/html/
 
-      # Pour déployer le site sur GitHub Pages, il faut des permissions et notamment le droit d'écriture
-      permissions:
-        contents: read
-        pages: write
-        id-token: write
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
 
-      environment:
-        name: github-pages
-        url: ${{ steps.deployment.outputs.page_url }}
-      steps:
-        - name: Deploy to GitHub Pages
-          id: deployment
-          uses: actions/deploy-pages@v5
+    # Only deploy if in main repo and on main/master branch
+    if: >-
+      github.repository == 'ChloeQuignot/splinart' &&
+      (github.ref == 'refs/heads/master' ||
+      github.ref == 'refs/heads/main')
+    # github.event_name == 'push' ||
+    # github.event_name == 'workflow_dispatch'
+
+    # Pour déployer le site sur GitHub Pages, il faut des permissions et notamment le droit d'écriture
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
