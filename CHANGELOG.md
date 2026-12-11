@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/ChloeQuignot/splinart/compare/v0.1.0...v0.1.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* add readme stuff just to see fix effect on automatic release ([#10](https://github.com/ChloeQuignot/splinart/issues/10)) ([069dd10](https://github.com/ChloeQuignot/splinart/commit/069dd1020f0ac7f23295763876e068f3742d381a))
+
 ## [0.1.0](https://github.com/ChloeQuignot/splinart/compare/0.0.1...v0.1.0) (2026-12-11)
 
 
